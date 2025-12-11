@@ -8,7 +8,7 @@ import { ImagePicker } from "./components/ImagePicker";
 
 
 export function GalleryView() {
-    //estado de la coleccion de imagenes
+    //estado de el array pa las imagenes mediante el url
     const [images, setImages] = useState<string[]>([]);
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
@@ -38,14 +38,13 @@ export function GalleryView() {
 
     //funcion para agregar una imagen a la coleccion
     const addPhoto = (uri: string) => {
-        //armar un nuevo arreglo con la nueva imagen al inicio y toma el resto de imagenes actuales en images
+        //crea un nuevo arreglo con la nueva imagen al inicio y toma el resto de imagenes actuales en images
         setImages([uri, ...images]);
     }
 
     const deleteImage = async (url: string) => {
-        try {
-            // obtener el path relativo del archivo a partir de la URL pública
-            const path = url.split("/").slice(-2).join("/"); // ej: "public/photo-123.jpg"
+        try{
+            const path = url.split("/").slice(-2).join("/");
 
             const { error } = await supabase.storage
                 .from("images")

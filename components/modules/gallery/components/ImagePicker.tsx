@@ -32,7 +32,7 @@ export function ImagePicker( {onPhotoSelected} : Props  //envia las fotos al com
 
         console.log(result);
 
-        if (!result.canceled) {
+    if (!result.canceled) {
             setImage(result.assets[0].uri);
         }
     };

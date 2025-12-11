@@ -1,6 +1,6 @@
 import { supabase } from "@/lib/supabase";
 import { Ionicons } from "@expo/vector-icons";
-import { Alert, Image, StyleSheet, TouchableOpacity, View } from "react-native"; // Añadí Alert
+import { Alert, Image, StyleSheet, TouchableOpacity, View } from "react-native"; 
 
 type Props = {
     uri: string;
@@ -13,13 +13,12 @@ export function ImagePreview({ uri, onCancel, newPhoto, onSave }: Props) {
 
   const uploadImage = async (uri: string) => {
     try { 
-      // 1. Convertir imagen a ArrayBuffer
+      // Convertir imagen a ArrayBuffer
       const fileData = await fetch(uri).then(res => res.arrayBuffer());     
-      // 2. Crear nombre único
+      // Crear nombre para la constante 
       const fileName = `public/photo-${Date.now()}.jpg`;
-     // nombre del archivo > fileName
       
-      // 3. Subir a Supabase Storage
+      // Subir a Supabase Storage
       const { error: storageError } = await supabase.storage
         .from("images")  
         .upload(fileName, fileData, {
@@ -33,7 +32,7 @@ export function ImagePreview({ uri, onCancel, newPhoto, onSave }: Props) {
       
     
 
-      // 4. Obtener URL pública
+      // obtener URL pública
       const { data: urlData } = supabase.storage
         .from("images")  
         .getPublicUrl(fileName);
@@ -41,14 +40,14 @@ export function ImagePreview({ uri, onCancel, newPhoto, onSave }: Props) {
       const publicUrl = urlData.publicUrl;
     
 
-      // 5. Guardar en Base de Datos (tabla 'images')
+      // guardar en Base de Datos (tabla 'images')
     
       const { data: insertData, error: dbError } = await supabase
         .from("images")
         .insert([{
           url: publicUrl  
         }])
-        .select();  // ← Añadido para ver qué se insertó
+        .select(); 
 
       if (dbError) {
         console.error(" Error al guardar en BD:", dbError.message);
